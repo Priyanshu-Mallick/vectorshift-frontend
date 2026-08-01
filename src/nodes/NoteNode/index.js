@@ -19,10 +19,10 @@ export const NoteNode = ({ id, data, selected }) => {
       title="Note"
       icon={NODE_ICON_BY_TYPE[NODE_TYPE.NOTE]}
       selected={selected}
-      className="!bg-[#3a3520] !border-[#6b6135] [&>div:first-of-type]:!bg-[#4a4326] [&_.shrink-0]:!text-[#e0c65c]"
+      className="!bg-[#282218] !border-[#4c3f2a] [&>div:first-of-type]:!bg-[#362e1f] [&_.shrink-0]:!text-[#c89446]"
     >
       <textarea
-        className="node-textarea !bg-[#2a2717] !border-[#504827] focus:!border-[#e0c65c]"
+        className="node-textarea !bg-[#1c1811] !border-[#3d3322] focus:!border-[#c89446]"
         rows={3}
         placeholder="Add a note..."
         value={note}

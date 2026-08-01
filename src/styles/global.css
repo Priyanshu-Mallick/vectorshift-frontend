@@ -82,7 +82,7 @@
 
 .base-node-handle:hover {
   background-color: theme('colors.handle-hover') !important;
-  box-shadow: 0 0 0 4px rgba(108, 99, 255, 0.25) !important;
+  box-shadow: 0 0 0 4px rgba(200, 148, 70, 0.25) !important;
 }
 
 .base-node-handle:hover::after {

@@ -3,11 +3,15 @@ import ReactFlow, { Controls, Background, MiniMap } from 'reactflow';
 import { shallow } from 'zustand/shallow';
 import { useStore } from '../../store/pipeline.store';
 import { NODE_TYPES } from '../../nodes/registry';
+import { DeletableEdge } from '../Edges/DeletableEdge';
 import 'reactflow/dist/style.css';
 
 const GRID_SIZE = 20;
 const PRO_OPTIONS = { hideAttribution: true };
-const CONNECTION_LINE_STYLE = { stroke: '#6c63ff', strokeWidth: 2 };
+const CONNECTION_LINE_STYLE = { stroke: '#c89446', strokeWidth: 2 };
+const EDGE_TYPES = {
+  deletable: DeletableEdge,
+};
 
 const selector = (state) => ({
   nodes: state.nodes,
@@ -17,14 +21,46 @@ const selector = (state) => ({
   onNodesChange: state.onNodesChange,
   onEdgesChange: state.onEdgesChange,
   onConnect: state.onConnect,
+  onReconnect: state.onReconnect,
+  deleteEdge: state.deleteEdge,
 });
 
 export const PipelineCanvas = () => {
   const reactFlowWrapper = useRef(null);
+  const edgeReconnectSuccessful = useRef(true);
   const [reactFlowInstance, setReactFlowInstance] = useState(null);
-  const { nodes, edges, getNodeID, addNode, onNodesChange, onEdgesChange, onConnect } = useStore(
-    selector,
-    shallow
+  const {
+    nodes,
+    edges,
+    getNodeID,
+    addNode,
+    onNodesChange,
+    onEdgesChange,
+    onConnect,
+    onReconnect: storeOnReconnect,
+    deleteEdge,
+  } = useStore(selector, shallow);
+
+  const onReconnectStart = useCallback(() => {
+    edgeReconnectSuccessful.current = false;
+  }, []);
+
+  const onReconnect = useCallback(
+    (oldEdge, newConnection) => {
+      edgeReconnectSuccessful.current = true;
+      storeOnReconnect(oldEdge, newConnection);
+    },
+    [storeOnReconnect]
+  );
+
+  const onReconnectEnd = useCallback(
+    (_, edge) => {
+      if (!edgeReconnectSuccessful.current) {
+        deleteEdge(edge.id);
+      }
+      edgeReconnectSuccessful.current = true;
+    },
+    [deleteEdge]
   );
 
   const onDrop = useCallback(
@@ -70,21 +106,25 @@ export const PipelineCanvas = () => {
         onNodesChange={onNodesChange}
         onEdgesChange={onEdgesChange}
         onConnect={onConnect}
+        onReconnectStart={onReconnectStart}
+        onReconnect={onReconnect}
+        onReconnectEnd={onReconnectEnd}
         onDrop={onDrop}
         onDragOver={onDragOver}
         onInit={setReactFlowInstance}
         nodeTypes={NODE_TYPES}
+        edgeTypes={EDGE_TYPES}
         proOptions={PRO_OPTIONS}
         snapGrid={[GRID_SIZE, GRID_SIZE]}
         connectionLineType="smoothstep"
         connectionLineStyle={CONNECTION_LINE_STYLE}
       >
-        <Background color="#2e3148" gap={GRID_SIZE} />
+        <Background color="#36312a" gap={GRID_SIZE} />
         <Controls className="!bg-node !border-border !shadow-node rounded-lg overflow-hidden [&>button]:!bg-node [&>button]:!border-border [&>button]:!fill-text-primary hover:[&>button]:!bg-node-header" />
         <MiniMap
           className="!bg-node !border-border !shadow-node rounded-lg overflow-hidden !hidden sm:!block"
-          maskColor="rgba(108, 99, 255, 0.15)"
-          nodeColor="#23263a"
+          maskColor="rgba(200, 148, 70, 0.15)"
+          nodeColor="#24211d"
         />
       </ReactFlow>
       {nodes.length === 0 && (

@@ -1,5 +1,5 @@
 import { create } from 'zustand';
-import { addEdge, applyNodeChanges, applyEdgeChanges, MarkerType } from 'reactflow';
+import { addEdge, applyNodeChanges, applyEdgeChanges, updateEdge, MarkerType } from 'reactflow';
 import { ACCENT_COLOR } from '../constants/theme';
 
 export const useStore = create((set, get) => ({
@@ -36,6 +36,11 @@ export const useStore = create((set, get) => ({
       edges: get().edges.filter((edge) => edge.source !== nodeId && edge.target !== nodeId),
     });
   },
+  deleteEdge: (edgeId) => {
+    set({
+      edges: get().edges.filter((edge) => edge.id !== edgeId),
+    });
+  },
   onNodesChange: (changes) => {
     set({ nodes: applyNodeChanges(changes, get().nodes) });
   },
@@ -47,13 +52,18 @@ export const useStore = create((set, get) => ({
       edges: addEdge(
         {
           ...connection,
-          type: 'smoothstep',
+          type: 'deletable',
           animated: true,
           style: { stroke: ACCENT_COLOR },
           markerEnd: { type: MarkerType.Arrow, height: 20, width: 20, color: ACCENT_COLOR },
         },
         get().edges
       ),
+    });
+  },
+  onReconnect: (oldEdge, newConnection) => {
+    set({
+      edges: updateEdge(oldEdge, newConnection, get().edges),
     });
   },
   updateNodeField: (nodeId, fieldName, fieldValue) => {

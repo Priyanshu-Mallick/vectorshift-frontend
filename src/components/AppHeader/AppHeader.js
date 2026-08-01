@@ -26,10 +26,13 @@ export const AppHeader = () => {
           {isSidebarOpen ? <X size={18} /> : <Menu size={18} />}
         </button>
 
-        <div className="flex items-center gap-2 text-text-primary font-bold text-xs sm:text-sm">
+        <div className="flex items-center gap-2 font-bold text-sm sm:text-base">
           <Workflow size={20} strokeWidth={2} className="text-accent shrink-0" />
-          <span className="hidden sm:inline tracking-tight">VectorShift Pipeline Builder</span>
-          <span className="sm:hidden tracking-tight">VectorShift</span>
+          <div className="tracking-tight">
+            <span className="text-text-primary font-normal">Vector</span>
+            <span className="text-accent font-extrabold">Shift</span>
+            <span className="hidden sm:inline text-text-secondary font-medium text-xs ml-1.5 opacity-80">Pipeline Builder</span>
+          </div>
         </div>
 
         <div className="hidden sm:flex items-center gap-1.5 text-text-secondary text-xs ml-2 border-l border-border pl-3">
