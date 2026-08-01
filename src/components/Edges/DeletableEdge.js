@@ -14,7 +14,6 @@ export const DeletableEdge = ({
   style = {},
   markerEnd,
   selected,
-  reconnectable,
 }) => {
   const [edgePath, labelX, labelY] = getSmoothStepPath({
     sourceX,
@@ -34,22 +33,19 @@ export const DeletableEdge = ({
 
   return (
     <>
-      <BaseEdge path={edgePath} markerEnd={markerEnd} style={style} reconnectable={reconnectable} />
+      <BaseEdge path={edgePath} markerEnd={markerEnd} style={style} />
       <EdgeLabelRenderer>
-        {/* pointerEvents: 'none' on the wrapper so reconnect drags pass through;
-            only the button itself catches pointer events via pointerEvents: 'auto' */}
         <div
           style={{
             position: 'absolute',
             transform: `translate(-50%, -50%) translate(${labelX}px,${labelY}px)`,
             fontSize: 12,
-            pointerEvents: 'none',
+            pointerEvents: 'all',
           }}
           className="nodrag nopan group"
         >
           <button
             type="button"
-            style={{ pointerEvents: 'auto' }}
             className={`w-5 h-5 flex items-center justify-center rounded-full bg-node border border-border text-text-secondary hover:text-red-400 hover:border-red-500/50 hover:bg-node-header shadow-md transition-all duration-150 ${
               selected ? 'opacity-100 scale-110 border-accent text-text-primary' : 'opacity-0 group-hover:opacity-100'
             }`}
