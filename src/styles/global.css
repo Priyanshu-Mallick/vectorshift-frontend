@@ -1,0 +1,107 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    margin: 0;
+    @apply bg-canvas text-text-primary font-sans antialiased;
+  }
+
+  :focus-visible {
+    outline: 2px solid theme('colors.accent.DEFAULT');
+    outline-offset: 2px;
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-node;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-border rounded;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-accent;
+  }
+
+  * {
+    scrollbar-color: theme('colors.border') theme('colors.node');
+    scrollbar-width: thin;
+  }
+}
+
+@layer components {
+  .node-field {
+    @apply flex flex-col gap-1;
+  }
+
+  .node-field-label {
+    @apply text-text-secondary text-[11px] font-medium;
+  }
+
+  .node-input,
+  .node-select,
+  .node-textarea {
+    @apply bg-canvas border border-border rounded-input text-text-primary text-xs px-2 py-1 outline-none transition-colors duration-150 focus:border-accent;
+  }
+
+  .node-textarea {
+    @apply resize-none font-sans;
+  }
+
+  .node-text-readonly {
+    @apply text-text-secondary text-[11px] italic;
+  }
+}
+
+.spin {
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Custom handle tooltip & glow effects for ReactFlow handles */
+.base-node-handle {
+  width: 10px !important;
+  height: 10px !important;
+  background-color: theme('colors.accent.DEFAULT') !important;
+  border: 2px solid theme('colors.node') !important;
+  border-radius: 50% !important;
+  transition: all 150ms ease !important;
+}
+
+.base-node-handle:hover {
+  background-color: theme('colors.handle-hover') !important;
+  box-shadow: 0 0 0 4px rgba(108, 99, 255, 0.25) !important;
+}
+
+.base-node-handle:hover::after {
+  content: attr(data-label);
+  position: absolute;
+  left: 16px;
+  top: -8px;
+  white-space: nowrap;
+  font-size: 11px;
+  color: theme('colors.text-primary');
+  background-color: theme('colors.node-header');
+  border: 1px solid theme('colors.border');
+  border-radius: 4px;
+  padding: 2px 6px;
+  pointer-events: none;
+  z-index: 10;
+}
+
+.react-flow__handle-right.base-node-handle:hover::after {
+  left: auto;
+  right: 16px;
+}
