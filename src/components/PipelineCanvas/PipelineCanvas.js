@@ -109,6 +109,8 @@ export const PipelineCanvas = () => {
         onReconnectStart={onReconnectStart}
         onReconnect={onReconnect}
         onReconnectEnd={onReconnectEnd}
+        reconnectable={true}
+        reconnectRadius={25}
         onDrop={onDrop}
         onDragOver={onDragOver}
         onInit={setReactFlowInstance}

@@ -1,4 +1,5 @@
-const BASE_URL = process.env.REACT_APP_API_URL || 'http://localhost:8000';
+const rawUrl = process.env.REACT_APP_API_URL || 'https://vectorshift-backend-53hf.onrender.com';
+const BASE_URL = rawUrl.replace(/\/$/, '');
 
 export async function parsePipeline(nodes, edges) {
   const response = await fetch(`${BASE_URL}/pipelines/parse`, {

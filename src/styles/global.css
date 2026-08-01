@@ -105,3 +105,22 @@
   left: auto;
   right: 16px;
 }
+
+/* Edge updater (reconnect) drag handles styling */
+.react-flow__edgeupdater {
+  cursor: grab !important;
+  fill: theme('colors.accent.DEFAULT') !important;
+  stroke: theme('colors.node') !important;
+  stroke-width: 2px !important;
+  r: 6 !important;
+  opacity: 0.6;
+  transition: all 150ms ease !important;
+}
+
+.react-flow__edge:hover .react-flow__edgeupdater,
+.react-flow__edge.selected .react-flow__edgeupdater,
+.react-flow__edgeupdater:hover {
+  opacity: 1 !important;
+  r: 8 !important;
+  cursor: grabbing !important;
+}

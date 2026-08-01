@@ -54,6 +54,7 @@ export const useStore = create((set, get) => ({
           ...connection,
           type: 'deletable',
           animated: true,
+          reconnectable: true,
           style: { stroke: ACCENT_COLOR },
           markerEnd: { type: MarkerType.Arrow, height: 20, width: 20, color: ACCENT_COLOR },
         },
