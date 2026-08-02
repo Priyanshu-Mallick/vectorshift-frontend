@@ -5,7 +5,7 @@ import { TEXT_NODE_MIN_WIDTH, TEXT_NODE_MIN_HEIGHT, NODE_TYPE } from '../../cons
 import { NODE_ICON_BY_TYPE } from '../registry';
 
 const VARIABLE_PATTERN = /\{\{\s*([a-zA-Z_][a-zA-Z0-9_]*)\s*\}\}/g;
-const CHROME_HEIGHT = 56; // header bar + body padding the textarea sits inside
+const CHROME_HEIGHT = 71; // Header (41px) + body padding (28px) + outer borders (2px)
 
 export const TextNode = ({ id, data, selected }) => {
   const updateNodeField = useStore((state) => state.updateNodeField);
@@ -21,15 +21,27 @@ export const TextNode = ({ id, data, selected }) => {
   }, [text]);
 
   useLayoutEffect(() => {
-    mirrorRef.current.textContent = text || ' ';
-    const mirrorWidth = mirrorRef.current.offsetWidth + 32;
+    if (!textareaRef.current || !mirrorRef.current) return;
 
+    mirrorRef.current.textContent = text || ' ';
+    const mirrorWidth = mirrorRef.current.offsetWidth + 36;
+    const targetWidth = Math.max(TEXT_NODE_MIN_WIDTH, Math.min(500, mirrorWidth));
+
+    const bodyPadding = 28;
+    const innerTextareaWidth = targetWidth - bodyPadding;
+
+    textareaRef.current.style.width = `${innerTextareaWidth}px`;
     textareaRef.current.style.height = 'auto';
+
     const contentHeight = textareaRef.current.scrollHeight;
+    textareaRef.current.style.height = `${contentHeight}px`;
+    textareaRef.current.style.width = '';
+
+    const targetHeight = Math.max(TEXT_NODE_MIN_HEIGHT, contentHeight + CHROME_HEIGHT);
 
     setSize({
-      width: Math.max(TEXT_NODE_MIN_WIDTH, mirrorWidth),
-      height: Math.max(TEXT_NODE_MIN_HEIGHT, contentHeight + CHROME_HEIGHT),
+      width: targetWidth,
+      height: targetHeight,
     });
   }, [text]);
 
@@ -45,10 +57,15 @@ export const TextNode = ({ id, data, selected }) => {
       icon={NODE_ICON_BY_TYPE[NODE_TYPE.TEXT]}
       selected={selected}
       inputs={inputs}
+      outputs={[{ id: 'output', label: 'output' }]}
       width={size.width}
       height={size.height}
     >
-      <span ref={mirrorRef} className="absolute invisible whitespace-pre text-xs font-sans -top-[9999px] -left-[9999px]" aria-hidden="true" />
+      <span
+        ref={mirrorRef}
+        className="absolute invisible whitespace-pre text-xs font-sans -top-[9999px] -left-[9999px]"
+        aria-hidden="true"
+      />
       <textarea
         ref={textareaRef}
         className="node-textarea w-full min-h-[24px] overflow-hidden box-border"
@@ -59,3 +76,4 @@ export const TextNode = ({ id, data, selected }) => {
     </BaseNode>
   );
 };
+
