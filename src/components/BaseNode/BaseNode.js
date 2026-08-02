@@ -6,21 +6,39 @@ import { useStore } from '../../store/pipeline.store';
 const distributeHandles = (handles) =>
   handles.map((handle, index) => ({
     ...handle,
-    top: handle.position ?? ((index + 1) / (handles.length + 1)) * 100,
+    topPercent: handle.position ?? ((index + 1) / (handles.length + 1)) * 100,
   }));
 
-const HandleColumn = ({ id, handles, type, position }) =>
-  distributeHandles(handles).map((handle) => (
-    <Handle
-      key={handle.id}
-      type={type}
-      position={position}
-      id={`${id}-${handle.id}`}
-      data-label={handle.label ?? handle.id}
-      className="base-node-handle"
-      style={{ top: `${handle.top}%` }}
-    />
-  ));
+const HandleColumn = ({ id, handles, type, position }) => {
+  const isLeft = position === Position.Left;
+  return distributeHandles(handles).map((handle) => {
+    const label = handle.label ?? handle.id;
+    const topStyle = `calc(41px + (100% - 41px) * ${handle.topPercent / 100})`;
+
+    return (
+      <div key={handle.id}>
+        <Handle
+          type={type}
+          position={position}
+          id={`${id}-${handle.id}`}
+          data-label={label}
+          className="base-node-handle"
+          style={{ top: topStyle }}
+        />
+        {label && (
+          <span
+            className={`absolute z-20 text-[10.5px] font-medium tracking-tight text-accent bg-node-header border border-border px-1.5 py-0.5 rounded shadow-md whitespace-nowrap pointer-events-none select-none -translate-y-1/2 ${
+              isLeft ? 'right-full mr-2.5 text-right' : 'left-full ml-2.5 text-left'
+            }`}
+            style={{ top: topStyle }}
+          >
+            {label}
+          </span>
+        )}
+      </div>
+    );
+  });
+};
 
 export const BaseNode = ({
   id,
